@@ -17,7 +17,8 @@ tp10-projet-final/
     │   ├── ProjetFinalApplication.java
     │   ├── entity/        -> Filiere, Etudiant, Cours, Inscription, Note, Utilisateur
     │   ├── repository/    -> 6 repositories Spring Data JPA
-    │   ├── service/       -> EtudiantService, CoursService, InscriptionService, NoteService
+    │   ├── service/       -> EtudiantService, CoursService, InscriptionService, NoteService,
+    │   │                     BulletinPdfService
     │   ├── controller/    -> PagesController, EtudiantController, CoursController,
     │   │                     InscriptionController, NoteController
     │   ├── security/      -> SecurityConfig, UtilisateurDetailsService
@@ -27,7 +28,8 @@ tp10-projet-final/
         └── templates/
             ├── connexion.html
             ├── tableau-de-bord.html
-            ├── common/header.html, footer.html
+            ├── acces-refuse.html
+            ├── common/header.html
             ├── etudiants/liste.html, formulaire.html, detail.html
             ├── cours/liste.html, formulaire.html
             ├── inscriptions/liste.html, formulaire.html
@@ -49,10 +51,13 @@ tp10-projet-final/
 
 ## Comptes de test (créés automatiquement au démarrage)
 
-| Utilisateur | Mot de passe | Rôle |
+La connexion se fait exclusivement par **adresse e-mail** (voir `UtilisateurDetailsService`
+et le champ `email` du formulaire de connexion), pas par nom d'utilisateur.
+
+| Email | Mot de passe | Rôle |
 |---|---|---|
-| `admin` | `admin123` | ADMIN (accès complet, y compris suppression d'étudiants) |
-| `prof` | `prof123` | ENSEIGNANT (gestion cours/inscriptions/notes, pas de suppression d'étudiants) |
+| `admin@supdeco.sn` | `admin123` | ADMIN (accès complet, y compris suppression d'étudiants et téléchargement du bulletin PDF) |
+| `prof@supdeco.sn` | `prof123` | ENSEIGNANT (gestion cours/inscriptions/notes, mais pas de suppression d'étudiants ni de téléchargement du bulletin PDF) |
 
 ## Comment lancer le projet
 
@@ -80,27 +85,35 @@ Dans phpMyAdmin, onglet SQL, exécuter le contenu de `sql/donnees_test.sql`.
 
 ## Parcours de test suggéré
 
-1. Se connecter avec `admin` / `admin123`
+1. Se connecter avec `admin@supdeco.sn` / `admin123`
 2. Aller dans **Étudiants** → constater la liste, ajouter un nouvel étudiant
 3. Aller dans **Cours** → ajouter un cours
 4. Aller dans **Inscriptions** → inscrire l'étudiant créé au cours créé
 5. Aller dans **Notes** → saisir une note pour cette inscription
 6. Retourner au **Tableau de bord** → vérifier que les statistiques (nombre
    d'étudiants, de cours, d'inscriptions, moyenne générale) sont à jour
-7. Se déconnecter, se reconnecter avec `prof` / `prof123`
-8. Essayer de supprimer un étudiant → doit être refusé (403), car seul
-   ADMIN a ce droit
+7. Sur la fiche de l'étudiant, télécharger son bulletin PDF
+8. Se déconnecter, se reconnecter avec `prof@supdeco.sn` / `prof123`
+9. Constater que les boutons "Supprimer" et "Télécharger le bulletin" ont
+   disparu de l'interface, et qu'un accès direct à `/etudiants/supprimer/{id}`
+   ou `/etudiants/{id}/bulletin` redirige vers une page "Accès refusé" — ces
+   deux actions restent réservées au rôle ADMIN
 
 ## Limites connues / pistes d'amélioration (bonus non traités)
 
 Pour rester réalisable dans le temps imparti, les bonus suivants du TP10
 n'ont pas été implémentés. Ils sont documentés ici pour montrer qu'ils ont
 été identifiés :
-- Export PDF des bulletins de notes
 - Documentation API REST avec Swagger/OpenAPI (le TP09 fournit déjà une API REST séparée)
 - Envoi d'email de confirmation (Spring Mail)
 - Déploiement Docker
-- Tests unitaires JUnit 5
+
+En revanche, deux bonus initialement prévus ici ont finalement été
+implémentés :
+- **Export PDF des bulletins de notes** (`BulletinPdfService`, route
+  `/etudiants/{id}/bulletin`, réservée au rôle ADMIN)
+- **Tests unitaires JUnit 5** (11 classes de test côté service/contrôleur/
+  sécurité, couverture minimale de 60 % imposée par Jacoco dans le `pom.xml`)
 
 ## Rapport technique et présentation
 
