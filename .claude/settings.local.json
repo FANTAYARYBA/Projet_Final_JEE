@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s -c 'C:\\\\Users\\\\Fanta\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Fanta-Desktop-Projet-Final-JEE\\\\0774958a-9b45-4d2e-a1f0-653da0eb44bf\\\\scratchpad/cookies.txt' -o 'C:\\\\Users\\\\Fanta\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-Fanta-Desktop-Projet-Final-JEE\\\\0774958a-9b45-4d2e-a1f0-653da0eb44bf\\\\scratchpad/login.html' -w 'HTTP %{http_code}\\\\n' http://localhost:8081/connexion)"
+    ]
+  }
+}

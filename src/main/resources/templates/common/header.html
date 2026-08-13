@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div th:fragment="navbar">
+
+    <aside class="sidebar" id="appSidebar">
+        <div class="sidebar-brand">
+            <img th:src="@{/images/logo.png}" alt="Supdeco" class="sidebar-logo">
+            <span class="sidebar-title">Supdeco Académie</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a class="nav-link" th:href="@{/tableau-de-bord}"><i class="bi bi-speedometer2"></i><span class="nav-label">Tableau de bord</span></a>
+            <a class="nav-link" th:href="@{/etudiants}"><i class="bi bi-people"></i><span class="nav-label">Étudiants</span></a>
+            <a class="nav-link" th:href="@{/cours}"><i class="bi bi-journal-bookmark"></i><span class="nav-label">Cours</span></a>
+            <a class="nav-link" th:href="@{/inscriptions}"><i class="bi bi-clipboard-check"></i><span class="nav-label">Inscriptions</span></a>
+            <a class="nav-link" th:href="@{/notes}"><i class="bi bi-clipboard-data"></i><span class="nav-label">Notes</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <form th:action="@{/deconnexion}" method="post">
+                <button type="submit" class="nav-link logout-link">
+                    <i class="bi bi-box-arrow-right"></i><span class="nav-label">Déconnexion</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <header class="topbar">
+        <div class="topbar-spacer"></div>
+        <div class="dropdown profile-menu" sec:authorize="isAuthenticated()">
+            <button class="btn profile-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="avatar-circle"><i class="bi bi-person-fill"></i></span>
+                <span class="profile-name" sec:authentication="name">Admin</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                <li><h6 class="dropdown-header profile-name" sec:authentication="name">Admin</h6></li>
+                <li><span class="dropdown-item-text text-muted small" sec:authorize="hasRole('ADMIN')">Administrateur</span></li>
+                <li><span class="dropdown-item-text text-muted small" sec:authorize="hasRole('ENSEIGNANT')">Enseignant</span></li>
+            </ul>
+        </div>
+    </header>
+
+    <style>
+        :root {
+            --sidebar-width: 250px;
+            --topbar-height: 60px;
+            --brand: #2563EB;
+            --brand-dark: #172554;
+            --bg: #F8FAFC;
+            --text: #0F172A;
+            --text-secondary: #64748B;
+            --danger: #DC2626;
+            --warning: #F59E0B;
+        }
+
+        /* ---- Neutralise les couleurs Bootstrap par defaut au profit de la charte ---- */
+        body { background-color: var(--bg); color: var(--text); }
+        .btn-success, .bg-success, .border-success { background-color: var(--brand) !important; border-color: var(--brand) !important; color: #fff !important; }
+        .btn-success:hover, .btn-success:focus { background-color: var(--brand-dark) !important; border-color: var(--brand-dark) !important; }
+        .text-success { color: var(--brand) !important; }
+        .table-success, .table-success > * { --bs-table-bg: #EFF6FF !important; --bs-table-color: var(--text) !important; }
+        .alert-success { background-color: #EFF6FF !important; border-color: #BFDBFE !important; color: var(--brand-dark) !important; }
+
+        .btn-primary, .bg-primary, .border-primary { background-color: var(--brand) !important; border-color: var(--brand) !important; }
+        .btn-primary:hover, .btn-primary:focus { background-color: var(--brand-dark) !important; border-color: var(--brand-dark) !important; }
+        .text-primary { color: var(--brand) !important; }
+        .btn-outline-primary { color: var(--brand) !important; border-color: var(--brand) !important; }
+        .btn-outline-primary:hover { background-color: var(--brand) !important; color: #fff !important; }
+        .table-primary, .table-primary > * { --bs-table-bg: #EFF6FF !important; --bs-table-color: var(--text) !important; }
+
+        .btn-danger, .bg-danger, .border-danger { background-color: var(--danger) !important; border-color: var(--danger) !important; }
+        .btn-danger:hover, .btn-danger:focus { background-color: #B91C1C !important; border-color: #B91C1C !important; }
+        .text-danger { color: var(--danger) !important; }
+        .btn-outline-danger { color: var(--danger) !important; border-color: var(--danger) !important; }
+        .btn-outline-danger:hover { background-color: var(--danger) !important; color: #fff !important; }
+        .alert-danger { background-color: #FEF2F2 !important; border-color: #FCA5A5 !important; color: #991B1B !important; }
+
+        .btn-warning, .bg-warning, .border-warning { background-color: var(--warning) !important; border-color: var(--warning) !important; }
+        .text-warning { color: var(--warning) !important; }
+        .alert-warning { background-color: #FFFBEB !important; border-color: #FDE68A !important; color: #92400E !important; }
+
+        .form-control:focus, .form-select:focus { border-color: var(--brand) !important; box-shadow: 0 0 0 .2rem rgba(37,99,235,.15) !important; }
+
+        .pagination .page-link { color: var(--brand) !important; }
+        .pagination .page-item.active .page-link { background-color: var(--brand) !important; border-color: var(--brand) !important; color: #fff !important; }
+        .pagination .page-link:hover { background-color: #EFF6FF !important; color: var(--brand-dark) !important; }
+        .pagination .page-item.disabled .page-link { color: var(--text-secondary) !important; background-color: #fff !important; }
+
+        /* ------------------------------- Sidebar ------------------------------- */
+        .sidebar {
+            position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-width);
+            background: var(--brand-dark); color: #fff; z-index: 1030;
+            display: flex; flex-direction: column;
+            overflow-x: hidden;
+        }
+        .sidebar-brand {
+            display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+            border-bottom: 1px solid rgba(255,255,255,.12); min-height: var(--topbar-height);
+        }
+        .sidebar-logo { width: 32px; height: 32px; border-radius: 6px; flex-shrink: 0; background: #fff; object-fit: contain; }
+        .sidebar-title { font-weight: 600; white-space: nowrap; overflow: hidden; }
+        .sidebar-nav { flex: 1 1 auto; min-height: 0; padding: 12px 8px; display: flex; flex-direction: column; gap: 2px; overflow-y: auto; }
+        .sidebar-nav .nav-link, .sidebar-footer .nav-link {
+            display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px;
+            color: rgba(255,255,255,.75); text-decoration: none; font-size: .92rem; white-space: nowrap;
+            border: none; background: transparent; width: 100%; text-align: left; cursor: pointer;
+        }
+        .sidebar-nav .nav-link i, .sidebar-footer .nav-link i { font-size: 1.1rem; width: 20px; text-align: center; flex-shrink: 0; }
+        .sidebar-nav .nav-link:hover, .sidebar-footer .nav-link:hover { background: rgba(255,255,255,.08); color: #fff; }
+        .sidebar-nav .nav-link.active { background: var(--brand); color: #fff; font-weight: 600; }
+        .sidebar-footer { padding: 12px 8px; border-top: 1px solid rgba(255,255,255,.12); }
+        .sidebar-footer form { margin: 0; }
+        .logout-link:hover { background: rgba(220,38,38,.25) !important; color: #fff; }
+
+        /* ------------------------------- Topbar -------------------------------- */
+        .topbar {
+            position: fixed; top: 0; right: 0; left: var(--sidebar-width); height: var(--topbar-height);
+            background: #fff; border-bottom: 1px solid #E2E8F0; z-index: 1010;
+            display: flex; align-items: center; padding: 0 20px; gap: 12px;
+        }
+        .topbar-spacer { flex: 1; }
+        .profile-menu .dropdown-menu { z-index: 1050; min-width: 220px; }
+        .profile-btn { display: flex; align-items: center; gap: 10px; border: 1px solid #E2E8F0; background: #fff; border-radius: 30px; padding: 6px 14px 6px 6px; }
+        .profile-btn:hover { background: #F8FAFC; }
+        .avatar-circle {
+            width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff;
+            display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0;
+        }
+        .profile-name { font-weight: 600; color: var(--text); text-transform: capitalize; }
+
+        body { padding-left: var(--sidebar-width); padding-top: var(--topbar-height); }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var path = window.location.pathname;
+            document.querySelectorAll('.sidebar-nav .nav-link').forEach(function (link) {
+                var href = link.getAttribute('href');
+                if (href && href !== '/' && path.indexOf(href) === 0) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+
+</div>
+</body>
+</html>
